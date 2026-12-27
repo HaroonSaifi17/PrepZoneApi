@@ -15,7 +15,7 @@
       "dest": "dist/index.js"
     }
   ],
-  "buildCommand": "npm run build",
-  "devCommand": "npm run start",
-  "installCommand": "npm install"
+  "buildCommand": "bun run build",
+  "devCommand": "bun run start",
+  "installCommand": "bun install --frozen-lockfile"
 }
