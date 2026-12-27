@@ -179,8 +179,8 @@ router.get(
           );
 
           questionIds = questionIds.concat(
-            mquestions.map((item) => item._id as string),
-            nquestions.map((item) => item._id as string),
+            mquestions.map((item) => item._id.toString()),
+            nquestions.map((item) => item._id.toString()),
           );
           answers = answers.concat(
             mquestions.map((item) => item.correctOption as number),
@@ -199,7 +199,7 @@ router.get(
             mult / 3,
           );
           questionIds = questionIds.concat(
-            questions.map((item) => item._id as string),
+            questions.map((item) => item._id.toString()),
           );
           answers = answers.concat(
             questions.map((item) => item.correctOption as number),
@@ -213,7 +213,7 @@ router.get(
       }
 
       const mQuestions = await getRandomQuestions(Model, difficulty, mult);
-      questionIds = mQuestions.map((item) => item._id as string);
+      questionIds = mQuestions.map((item) => item._id.toString());
       answers = mQuestions.map((item) => item.correctOption as number);
 
       if (exam === "jee") {
@@ -223,7 +223,7 @@ router.get(
         }
         const nQuestions = await getRandomQuestions(nModel, difficulty, num);
         questionIds = questionIds.concat(
-          nQuestions.map((item) => item._id as string),
+          nQuestions.map((item) => item._id.toString()),
         );
         answers = answers.concat(
           nQuestions.map((item) => item.correctOption as number),
@@ -306,9 +306,6 @@ router.get(
         pageno.push(i + 1);
       }
     }
-    tests.forEach((test) => {
-      test._id = test._id.toString();
-    });
     const response = {
       error: false,
       total,

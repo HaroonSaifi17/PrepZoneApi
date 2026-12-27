@@ -203,9 +203,6 @@ router.get(
       }
     }
 
-    tests.forEach((test) => {
-      test._id = test._id.toString();
-    });
 
     res.status(200).json({
       error: false,
